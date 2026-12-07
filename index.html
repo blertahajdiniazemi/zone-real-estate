@@ -11,6 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="zg/zg.css">
+<link rel="alternate" hreflang="sq" href="https://realestate.zonegroup-ks.com/">
+<link rel="alternate" hreflang="en" href="https://realestate.zonegroup-ks.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://realestate.zonegroup-ks.com/">
+<!-- ZONE GROUP: language (SQ default / EN) — see zg/zg-i18n.js and i18n/en.js -->
+<script src="zg/zg-i18n.js"></script>
+<script src="i18n/en.js"></script>
 </head>
 <body>
 
@@ -146,7 +153,28 @@
 </div>
 
 <script src="listings.js"></script>
+<script>
+/* ZONE GROUP i18n: English texts entered in the admin panel (tab "Anglisht")
+   are used first on the English page; anything left empty falls back to
+   i18n/en.js, then to the Albanian text. */
+(function (cfg) {
+  if (!cfg || !window.ZGI18N || window.ZGI18N.lang !== "en") return;
+  var list = cfg.listings || [];
+  function has(v) { return typeof v === "string" && v.trim() !== ""; }
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i];
+    if (!p) continue;
+    if (!has(p.detailsEn) && has(p.summaryEn) && p.details === p.summary) p.details = p.summaryEn.trim();
+    if (has(p.titleEn)) p.title = p.titleEn.trim();
+    if (has(p.summaryEn)) p.summary = p.summaryEn.trim();
+    if (has(p.detailsEn)) p.details = p.detailsEn.trim();
+    if (Array.isArray(p.featuresEn) && p.featuresEn.length) p.features = p.featuresEn.slice();
+  }
+})(window.ZONE_CONFIG);
+</script>
+<script>window.ZGI18N && ZGI18N.localizeData(window.ZONE_CONFIG, { skip: ["status", "statusShitje", "statusQira"] });</script>
 <script src="script.js"></script>
 <script src="liquid.js"></script>
+<script src="zg/zg-nav.js" data-company="realestate"></script>
 </body>
 </html>

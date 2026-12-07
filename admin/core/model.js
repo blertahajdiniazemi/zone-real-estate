@@ -263,6 +263,16 @@ export function normalizeProperty(raw, index) {
       ? r.features.map((f) => String(f).trim()).filter(Boolean)
       : [],
 
+    /* Versioni anglisht — OPSIONAL. Faqja publike i përdor kur vizitori
+       zgjedh EN; fushat bosh marrin përkthimin nga i18n/en.js ose mbeten
+       shqip. Nuk ndikon në asgjë tjetër. */
+    titleEn: String(r.titleEn || "").trim(),
+    summaryEn: String(r.summaryEn || "").trim(),
+    detailsEn: String(r.detailsEn || "").trim(),
+    featuresEn: Array.isArray(r.featuresEn)
+      ? r.featuresEn.map((f) => String(f).trim()).filter(Boolean)
+      : [],
+
     /* Media */
     coverImage,
     images,
@@ -473,7 +483,8 @@ export const FIELD_TAB = {
   features: 4,
   coverImage: 5, images: 5,
   slug: 6, metaTitle: 6, metaDescription: 6,
-  featured: 7, featuredOrder: 7, publishedAt: 7, expiresAt: 7
+  featured: 7, featuredOrder: 7, publishedAt: 7, expiresAt: 7,
+  titleEn: 8, summaryEn: 8, detailsEn: 8, featuresEn: 8
 };
 
 /* ==================================================================
@@ -523,6 +534,12 @@ function publicShape(p, featuredRank) {
   out.details = p.details || p.summary;
   out.features = p.features;
   out.image = p.coverImage;                            // = coverImage
+
+  /* --- Versioni anglisht (opsional) --- */
+  out.titleEn = p.titleEn;
+  out.summaryEn = p.summaryEn;
+  out.detailsEn = p.detailsEn;
+  out.featuresEn = p.featuresEn;
 
   /* --- Fushat e reja --- */
   out.id = p.id;

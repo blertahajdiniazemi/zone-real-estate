@@ -2,9 +2,9 @@
    REDAKTUESI I PRONËS
    =====================================================================
 
-   Zëvendëson formularin e vetëm e të gjatë me tetë seksione:
+   Zëvendëson formularin e vetëm e të gjatë me nëntë seksione:
 
-     1 Informacioni Bazë   5 Karakteristikat
+     1 Informacioni Bazë   5 Karakteristikat   9 Anglisht (EN, opsionale)
      2 Lokacioni           6 Media
      3 Detajet             7 SEO
      4 Çmimi               8 Menaxhimi
@@ -29,7 +29,7 @@ import { createMediaManager } from "./images.js";
 
 const TABS = [
   "Informacioni Bazë", "Lokacioni", "Detajet", "Çmimi",
-  "Karakteristikat", "Media", "SEO", "Menaxhimi"
+  "Karakteristikat", "Media", "SEO", "Menaxhimi", "Anglisht (EN)"
 ];
 
 /* Qytetet më të përdorura dalin si sugjerime, por fusha mbetet e lirë —
@@ -612,7 +612,55 @@ export function openPropertyEditor(property, onSaved) {
   /* Vizatimi                                                         */
   /* ---------------------------------------------------------------- */
 
-  const RENDERERS = [tabBasic, tabLocation, tabDetails, tabPrice, tabFeatures, tabMedia, tabSeo, tabManage];
+  /* ---------------------------------------------------------------- */
+  /* 9 · Anglisht (EN) — opsionale                                    */
+  /* ---------------------------------------------------------------- */
+
+  function tabEnglish() {
+    const featuresBox = ui.textarea({
+      rows: 5,
+      placeholder: "One feature per line",
+      id: "f_featuresEn"
+    });
+    featuresBox.value = (draft.featuresEn || []).join("\n");
+    featuresBox.addEventListener("input", () => {
+      draft.featuresEn = featuresBox.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      markDirty();
+    });
+
+    const grid = ui.el("div", { class: "form-grid form-grid--1" });
+    grid.append(
+      textField("titleEn", "Titulli në anglisht", {
+        full: true, maxlength: 120, placeholder: "House in Arbëri"
+      }),
+      textField("summaryEn", "Përshkrimi i shkurtër në anglisht", {
+        multiline: true, rows: 3, maxlength: 320,
+        hint: "Shfaqet në kartelën e pronës kur vizitori zgjedh EN. Deri në 320 shkronja."
+      }),
+      textField("detailsEn", "Përshkrimi i plotë në anglisht", {
+        multiline: true, rows: 8,
+        hint: "Nëse e lini bosh, përdoret përshkrimi i shkurtër në anglisht."
+      }),
+      ui.field({
+        label: "Karakteristikat në anglisht", id: "f_featuresEn",
+        control: featuresBox, full: true,
+        hint: "Një për rresht. Nëse e lini bosh, karakteristikat standarde përkthehen vetë."
+      })
+    );
+
+    return ui.el("div", {}, [
+      ui.el("div", { class: "callout" }, [
+        ui.icon("info"),
+        ui.el("div", {
+          html: "Opsionale. Kur vizitori zgjedh <b>EN</b> në uebfaqe, shfaqen këto tekste. " +
+            "Fushat e lëna bosh shfaqen me përkthimin nga <code>i18n/en.js</code>, ose në shqip nëse ai nuk e ka."
+        })
+      ]),
+      grid
+    ]);
+  }
+
+  const RENDERERS = [tabBasic, tabLocation, tabDetails, tabPrice, tabFeatures, tabMedia, tabSeo, tabManage, tabEnglish];
 
   function renderPanel() {
     ui.clear(panel);
