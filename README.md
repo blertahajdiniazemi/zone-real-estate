@@ -136,8 +136,19 @@ Each property is one block in `listings.js`:
 **The first property in the list is the featured one** in the drop on
 the homepage. Move a different block to the top to feature it.
 
-The six properties in there now are samples with Prishtina locations
-and realistic euro prices — replace them with your real ones.
+The six sample properties the site shipped with are still in the file
+but archived (`lifecycle: "archived"`, `published: false`), so they
+never appear on the page.
+
+**Only active listings are shown.** A property appears when it is
+published as *Aktive* in the admin panel (`lifecycle: "active"`; a
+block with no `lifecycle` line counts as active unless it says
+`published: false`). The property counts come from those listings
+alone. While there are none, `#listings` shows a "Property listings
+coming soon" notice with a call link in place of the filters, count,
+cards and featured property, and the hero button reads "Shpalljet e
+pronave" ("Property listings" in English). The first active listing
+brings everything back by itself; nothing needs to be switched.
 
 ## Step 4 — Add your own photos
 
