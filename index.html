@@ -77,13 +77,15 @@
     </h1>
     <p class="hero__tagline surface" data-delay="2">Pa agjentë në mes, pa formularë për të plotësuar, pa llogari për të krijuar. Gjeni një pronë që ju pëlqen dhe telefononi numrin — do të flisni drejtpërdrejt me mua.</p>
     <a class="hero__cta surface" data-delay="3" href="#listings">
-      <span>Shihni çfarë ofrohet</span>
+      <span class="hero__cta-label">Shihni çfarë ofrohet</span>
+      <!-- Shown instead while there are no active listings -->
+      <span class="hero__cta-label hero__cta-label--soon">Shpalljet e pronave</span>
       <span class="hero__cta-drop" aria-hidden="true"></span>
     </a>
 
     <dl class="hero__facts surface" data-delay="4">
       <div class="fact"><dt>Zona</dt><dd id="hero-city">—</dd></div>
-      <div class="fact"><dt>Prona</dt><dd id="hero-count">—</dd></div>
+      <div class="fact fact--count"><dt>Prona</dt><dd id="hero-count">—</dd></div>
       <div class="fact"><dt>Përditësuar</dt><dd id="hero-updated">—</dd></div>
     </dl>
     </div>
@@ -121,6 +123,15 @@
       <button class="filter" data-filter="Me qira" type="button"><span>Me qira</span></button>
     </div>
     <span class="filterbar__count" id="filterCount"></span>
+  </div>
+
+  <!-- Shown instead of the filters and cards while no listing is active.
+       It sits inside #listings, so every link to #listings lands here.
+       The first listing published as "Aktive" in the admin panel
+       replaces it automatically (script.js). -->
+  <div class="soon surface">
+    <h2 class="soon__title">Shpalljet e pronave vijnë së shpejti</h2>
+    <p class="soon__text">Ndërkohë, <a class="soon__call" href="tel:CALL_PHONE_DIGITS">telefononi ekipin tonë</a> për të pyetur rreth shtëpive dhe banesave për shitje ose me qira në Kosovë, ose për të publikuar një shpallje për pronën tuaj në faqen tonë.</p>
   </div>
 </div>
 

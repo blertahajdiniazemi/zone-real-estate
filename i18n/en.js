@@ -30,6 +30,12 @@ window.ZGI18N && ZGI18N.add({
     "Të gjitha": "All",
     "Për shitje": "For sale",
     "Me qira": "For rent",
+    /* listings notice, shown while no listing is active */
+    "Shpalljet e pronave": "Property listings",
+    "Shpalljet e pronave vijnë së shpejti": "Property listings coming soon",
+    "Ndërkohë,": "In the meantime,",
+    "telefononi ekipin tonë": "call our team",
+    "për të pyetur rreth shtëpive dhe banesave për shitje ose me qira në Kosovë, ose për të publikuar një shpallje për pronën tuaj në faqen tonë.": "to ask about homes for sale or rent in Kosovo or to list your property on our website.",
     "Ju intereson një pronë? Telefononi dhe pyesni — vizitat caktohen drejtpërdrejt.": "Interested in a property? Call and ask — viewings are arranged directly.",
     "Mbyll": "Close",
     /* ---- listings.js ---- */

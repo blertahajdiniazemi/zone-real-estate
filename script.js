@@ -31,12 +31,35 @@
 
   var allListings = CFG.listings || [];
 
-  /* Drafts, deactivated and archived properties are stored in the file
-     but must never reach the page. */
+  /* Only properties that are published and "Aktive" in the admin panel
+     reach the page; every count is taken from them. Drafts, reserved,
+     sold, rented, deactivated and archived properties stay in the file
+     but are never shown. A record written before `lifecycle` existed
+     counts as active unless it says `published: false`, which is the
+     rule the admin panel uses when it reads this file. */
+  var LIFECYCLES = ["draft", "active", "reserved", "sold", "rented", "inactive", "archived"];
+
+  function lifecycleOf(item) {
+    var explicit = String(item.lifecycle || "").trim().toLowerCase();
+    if (LIFECYCLES.indexOf(explicit) !== -1) return explicit;
+    return item.published === false ? "draft" : "active";
+  }
+
+  function isActive(item) {
+    return !!item && item.published !== false && lifecycleOf(item) === "active";
+  }
+
   var listings = [];
   for (var n = 0; n < allListings.length; n++) {
-    if (allListings[n] && allListings[n].published !== false) listings.push(allListings[n]);
+    if (isActive(allListings[n])) listings.push(allListings[n]);
   }
+
+  /* With no active listing, #listings shows the "coming soon" notice in
+     place of the filters, count, cards and featured property, and the
+     hero button is relabelled (style.css, "Listings notice"). Set here,
+     before the page is first drawn, so nothing flickers. The first
+     listing published as active brings everything back by itself. */
+  if (!listings.length) document.documentElement.className += " listings-soon";
 
   /** Cover photo, whichever field carries it. */
   function coverOf(item) {

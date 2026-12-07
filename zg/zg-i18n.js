@@ -1,5 +1,5 @@
 /*! ==================================================================
-   ZONE GROUP · zg-i18n.js — shared language engine (SQ / EN)  v1.0
+   ZONE GROUP · zg-i18n.js — shared language engine (SQ / EN)  v1.1
    ------------------------------------------------------------------
    This file is IDENTICAL in every ZONE GROUP repository. Do not edit
    it for one site only; the wording of each site lives in that site's
@@ -30,6 +30,11 @@
      set(lang)            switch language (persists, reloads)
      link(url, lang)      add ?lang= to a Zone Group URL
      switcher(opts)       build an SQ / EN switch element
+
+   v1.1 · A dictionary may list "attributes": English that applies only
+   inside one attribute. A form hint can repeat its label's Albanian
+   words yet need other English: the label "Emri dhe mbiemri" reads
+   "Full name", its placeholder reads "First and last name".
    ================================================================== */
 (function (w, d) {
   "use strict";
@@ -133,6 +138,7 @@
   var nBLK = 0;
   var PAT = [];                    /* [RegExp, replacement] */
   var AST = Object.create(null);   /* image swaps           */
+  var ATR = Object.create(null);   /* exact text, per attribute name */
 
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -140,9 +146,15 @@
   function add(pack) {
     if (!pack) return;
     var k, s = pack.strings || {}, b = pack.html || {}, a = pack.assets || {};
+    var at = pack.attributes || {};
     for (k in s) if (own(s, k)) STR[norm(k)] = s[k];
     for (k in b) if (own(b, k)) { BLK[norm(k)] = b[k]; nBLK++; }
     for (k in a) if (own(a, k)) AST[k] = a[k];
+    for (var an in at) {
+      if (!own(at, an) || !at[an]) continue;
+      var m = ATR[an] || (ATR[an] = Object.create(null));
+      for (k in at[an]) if (own(at[an], k)) m[norm(k)] = at[an][k];
+    }
     var p = pack.patterns || [];
     for (var i = 0; i < p.length; i++) {
       PAT.push([p[i][0] instanceof RegExp ? p[i][0] : new RegExp(p[i][0]), p[i][1]]);
@@ -268,8 +280,20 @@
     }
     var v = el.getAttribute(name);
     if (!v) return;
-    var r = lookup(v);
+    var r = lookupAttr(name, v);
+    if (r == null) r = lookup(v);
     if (r != null) el.setAttribute(name, r);
+  }
+
+  /* English listed for this attribute only (pack.attributes) wins over
+     the general dictionary. Exact text only; spaces around it are kept. */
+  function lookupAttr(name, s) {
+    var m = ATR[name];
+    if (!m) return null;
+    var x = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+    var v = m[norm(x[2])];
+    if (v == null || v === x[2]) return null;
+    return x[1] + v + x[3];
   }
 
   function doAttrs(el) {

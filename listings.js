@@ -39,6 +39,8 @@ const listings = [
   {
     title: "Shtëpi në Arbëri",
     status: "Për shitje",
+    lifecycle: "archived",
+    published: false,
     price: "185.000 €",
     beds: 3,
     baths: 2,
@@ -59,6 +61,8 @@ const listings = [
   {
     title: "Banesë 12B, Bregu i Diellit",
     status: "Me qira",
+    lifecycle: "archived",
+    published: false,
     price: "420 €/muaj",
     beds: 2,
     baths: 1,
@@ -79,6 +83,8 @@ const listings = [
   {
     title: "Shtëpi në Ulpianë",
     status: "Për shitje",
+    lifecycle: "archived",
+    published: false,
     price: "268.000 €",
     beds: 4,
     baths: 3,
@@ -99,6 +105,8 @@ const listings = [
   {
     title: "Shtëpi përdhese, Veternik",
     status: "Për shitje",
+    lifecycle: "archived",
+    published: false,
     price: "112.000 €",
     beds: 2,
     baths: 1,
@@ -119,6 +127,8 @@ const listings = [
   {
     title: "Lokal banimi, Qendër",
     status: "Me qira",
+    lifecycle: "archived",
+    published: false,
     price: "600 €/muaj",
     beds: 1,
     baths: 1,
@@ -139,6 +149,8 @@ const listings = [
   {
     title: "Vilë në Matiçan",
     status: "Për shitje",
+    lifecycle: "archived",
+    published: false,
     price: "465.000 €",
     beds: 5,
     baths: 4,
