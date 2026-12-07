@@ -246,3 +246,14 @@ Albanian stays the default; English is built in and needs no setup, service or b
 - **`i18n/en.js`** is this site's English dictionary (exact Albanian text → English). When you change or add Albanian text in the HTML or content files, update the same sentence there; any text not listed stays in Albanian on the English page.
 - **Listings in English:** the admin panel's property form has a new optional ninth tab, **Anglisht (EN)** (English title, short description, full description and features, one per line). When it is filled, the English page shows those texts; when it is empty, the page falls back to `i18n/en.js` and otherwise to the Albanian text. `listings.js` keeps the same format and existing listings remain valid. The admin panel itself stays in Albanian.
 - **`zg/`** holds the shared Zone Group files (`zg-i18n.js` language engine, `zg-nav.js` group bar and company panel, `zg.css`). They are identical in all 15 repositories; if you ever change them, copy the same files to every repository.
+
+## License
+
+Copyright © 2026 Zone Group. All rights reserved.
+
+This is not open-source software. The code, text, images and design in
+this repository and on the website built from it may not be copied,
+modified, redistributed or reused, in whole or in part, without written
+permission from Zone Group. See [`LICENSE`](LICENSE) for the full terms.
+
+To request permission, write to info@zonegroup-ks.com.

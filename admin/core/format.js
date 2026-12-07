@@ -1,3 +1,5 @@
+/*! Copyright © 2026 Zone Group. All rights reserved.
+    No copying, modification or reuse without written permission. See LICENSE. */
 /* =====================================================================
    FORMATIMI — një vend i vetëm për data, numra, çmime dhe sipërfaqe
    =====================================================================
