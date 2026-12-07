@@ -1,3 +1,5 @@
+/*! Copyright © 2026 Zone Group. All rights reserved.
+    No copying, modification or reuse without written permission. See LICENSE. */
 /*! ==================================================================
    ZONE GROUP · zg-i18n.js — shared language engine (SQ / EN)  v1.1
    ------------------------------------------------------------------
